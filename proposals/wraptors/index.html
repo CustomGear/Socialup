@@ -331,7 +331,7 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 <section class="cta" id="next"><div class="wrap">
   <div>
     <h2>Let's get<br>Wraptors live.</h2>
-    <ol><li>A quick call to confirm locations, services and must-haves</li><li>Choose founding or network</li><li>Setup starts that week</li></ol>
+    <ol><li>A quick call to confirm locations, services and must-haves</li><li>Choose founding or network</li><li>Setup starts that week</li></ol><div style="margin-top:28px"><a id="workspace-cta" href="./onboarding/?r=stan" style="display:inline-flex;align-items:center;gap:14px;background:#111214;color:#fff;text-decoration:none;padding:15px 24px;border-radius:999px;font-size:19px;font-weight:700">Build my workspace <span style="color:#ff3989">→</span></a><p style="font-size:14px;margin-top:9px">A quick interactive setup. No purchase commitment.</p></div>
   </div>
   <div class="contact">
     <svg role="img" aria-label="SocialUp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 419.62 190.41">
@@ -358,6 +358,7 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 function send(type){var d=JSON.stringify({p:'wraptors',type:type,r:r,sid:sid,secs:Math.round((Date.now()-t0)/1000),scroll:max,pricing:pricing});try{navigator.sendBeacon?navigator.sendBeacon('/api/track',d):fetch('/api/track',{method:'POST',body:d,keepalive:true})}catch(e){}}
 addEventListener('scroll',function(){var h=document.documentElement,m=Math.round((h.scrollTop+innerHeight)/h.scrollHeight*100);if(m>max)max=Math.min(100,m)},{passive:true});
 var pr=document.getElementById('pricing');if(pr&&'IntersectionObserver'in window)new IntersectionObserver(function(e){if(e[0].isIntersecting)pricing=true},{threshold:.35}).observe(pr);
+var wc=document.getElementById('workspace-cta');if(wc){wc.href='./onboarding/?r='+encodeURIComponent(r);}
 send('open');document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')send('leave')});
 })();
 </script>
